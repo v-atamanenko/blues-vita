@@ -1021,6 +1021,9 @@ static struct object_t *level_add_object75_score(struct object_t *ref_obj, int n
 }
 
 static void level_update_object_anim(const uint8_t *anim) {
+	if (!anim) {
+		return;
+	}
 	int16_t num = READ_LE_UINT16(anim);
 	if (num < 0) {
 		anim += num;
